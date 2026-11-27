@@ -63,7 +63,7 @@ final class RedisCache extends AbstractCache
     {
         $result = $this->redis->flushDB();
 
-        return $result === true || $result instanceof Redis;
+        return $result === true;
     }
 
     #[Override]
