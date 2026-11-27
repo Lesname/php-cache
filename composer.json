@@ -2,7 +2,7 @@
   "name": "lesname/cache",
   "license": "MIT",
   "require": {
-    "php": "^8.5.0",
+    "php": "^8.6.0",
 
     "psr/simple-cache": "^3.0.0",
     "psr/container": "^2.0.0"
