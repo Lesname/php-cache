@@ -14,8 +14,6 @@ use RedisException;
 final class RedisCacheFactory
 {
     /**
-     * @psalm-suppress InvalidArgument invalid stub
-     *
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
      * @throws RedisException

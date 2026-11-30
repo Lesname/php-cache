@@ -55,9 +55,6 @@ final class RedisCache extends AbstractCache
         return true;
     }
 
-    /**
-     * @psalm-suppress MixedAssignment
-     */
     #[Override]
     public function clear(): bool
     {
