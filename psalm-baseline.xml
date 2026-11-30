@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<files psalm-version="7.24.1@a269933bc8bcd14d304a23c7ecb4a32efe8989c5">
+  <file src="src/Config/ConfigProvider.php">
+    <DeprecatedClass>
+      <code><![CDATA[NullableCache::class]]></code>
+      <code><![CDATA[NullableCache::class]]></code>
+      <code><![CDATA[RedisCache::class]]></code>
+      <code><![CDATA[RedisCache::class]]></code>
+      <code><![CDATA[RedisCacheFactory::class]]></code>
+      <code><![CDATA[RequestCache::class]]></code>
+      <code><![CDATA[RequestCache::class]]></code>
+    </DeprecatedClass>
+  </file>
+  <file src="src/Redis/RedisCacheFactory.php">
+    <DeprecatedClass>
+      <code><![CDATA[RedisCache]]></code>
+      <code><![CDATA[RedisCache::class]]></code>
+      <code><![CDATA[new RedisCache($redis)]]></code>
+    </DeprecatedClass>
+  </file>
+</files>

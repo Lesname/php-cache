@@ -10,6 +10,9 @@ use DateTimeImmutable;
 use LesCache\AbstractCache;
 use Redis;
 
+/**
+ * @deprecated use ExtCache
+ */
 final class RedisCache extends AbstractCache
 {
     /**
@@ -33,6 +36,8 @@ final class RedisCache extends AbstractCache
     #[Override]
     public function set(string $key, mixed $value, DateInterval|int|null $ttl = null): bool
     {
+        $serialized = serialize($value);
+
         if (isset($ttl)) {
             if ($ttl instanceof DateInterval) {
                 $now = new DateTimeImmutable();
@@ -41,10 +46,10 @@ final class RedisCache extends AbstractCache
                 $ttl = $expires->getTimestamp() - $now->getTimestamp();
             }
 
-            return $this->redis->setEx($key, $ttl, serialize($value)) === true;
+            return $this->redis->setEx($key, $ttl, $serialized) === true;
         }
 
-        return $this->redis->set($key, serialize($value)) === true;
+        return $this->redis->set($key, $serialized) === true;
     }
 
     #[Override]
@@ -55,9 +60,6 @@ final class RedisCache extends AbstractCache
         return true;
     }
 
-    /**
-     * @psalm-suppress MixedAssignment
-     */
     #[Override]
     public function clear(): bool
     {

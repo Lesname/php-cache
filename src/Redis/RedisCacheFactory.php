@@ -5,23 +5,26 @@ declare(strict_types=1);
 namespace LesCache\Redis;
 
 use RuntimeException;
+use LesCache\Serializer\Serializer;
 use Psr\Container\ContainerExceptionInterface;
 use Psr\Container\ContainerInterface;
 use Psr\Container\NotFoundExceptionInterface;
 use Redis;
-use RedisException;
 
+/**
+ * @deprecated use ExtCacheFactory
+ */
 final class RedisCacheFactory
 {
     /**
-     * @psalm-suppress InvalidArgument invalid stub
-     *
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
-     * @throws RedisException
      */
     public function __invoke(ContainerInterface $container): RedisCache
     {
+        $serializer = $container->get(Serializer::class);
+        assert($serializer instanceof Serializer);
+
         $config = $container->get('config');
         assert(is_array($config), 'Config needs to be an array');
 
