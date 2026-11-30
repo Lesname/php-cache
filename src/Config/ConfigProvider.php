@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LesCache\Config;
 
+use LesCache\VoidCache;
 use LesCache\ArrayCache;
 use LesCache\RequestCache;
 use LesCache\NullableCache;
@@ -35,7 +36,9 @@ final class ConfigProvider
                     Serializer::class => NativeSerializer::class,
                 ],
                 'invokables' => [
+                    // @phpstan-ignore-next-line
                     NullableCache::class => NullableCache::class,
+                    VoidCache::class => VoidCache::class,
                     // @phpstan-ignore-next-line
                     RequestCache::class => RequestCache::class,
                     ArrayCache::class => ArrayCache::class,

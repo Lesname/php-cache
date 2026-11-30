@@ -9,6 +9,8 @@ use DateInterval;
 
 /**
  * Cache that does nothing
+ *
+ * @deprecated renamed to VoidCache
  */
 final class NullableCache extends AbstractCache
 {
