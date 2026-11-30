@@ -29,18 +29,24 @@ use LesCache\Serializer\NativeSerializer;
 final class ConfigProvider
 {
     /**
+     * @param class-string<CacheInterface> $useCache
+     */
+    public function __construct(
+        // @phpstan-ignore-next-line
+        private readonly string $useCache = RedisCache::class,
+    ) {}
+
+    /**
      * @return array<string, mixed>
      *
-     * @psalm-pure
-     *
-     * @psalm-suppress DeprecatedClass
+     * @psalm-capabilities read-props
      */
     public function __invoke(): array
     {
         return [
             'dependencies' => [
                 'aliases' => [
-                    CacheInterface::class => RedisCache::class,
+                    CacheInterface::class => $this->useCache,
 
                     Serializer::class => NativeSerializer::class,
 
@@ -62,6 +68,7 @@ final class ConfigProvider
 
                     Redis::class => ExtRedisFactory::class,
                     ExtCache::class => ExtCacheFactory::class,
+                    // @phpstan-ignore-next-line
                     RedisCache::class => RedisCacheFactory::class,
                 ],
             ],
