@@ -9,14 +9,17 @@ use DateInterval;
 use DateTimeImmutable;
 use LesCache\AbstractCache;
 use Redis;
+use LesCache\Serializer\Serializer;
 
 final class RedisCache extends AbstractCache
 {
     /**
      * @psalm-mutation-free
      */
-    public function __construct(private readonly Redis $redis)
-    {}
+    public function __construct(
+        private readonly Serializer $serializer,
+        private readonly Redis $redis,
+    ) {}
 
     #[Override]
     public function get(string $key, mixed $default = null): mixed
@@ -27,12 +30,14 @@ final class RedisCache extends AbstractCache
             return $default;
         }
 
-        return unserialize($value);
+        return $this->serializer->unserialize($value);
     }
 
     #[Override]
     public function set(string $key, mixed $value, DateInterval|int|null $ttl = null): bool
     {
+        $serialized = $this->serializer->serialize($value);
+
         if (isset($ttl)) {
             if ($ttl instanceof DateInterval) {
                 $now = new DateTimeImmutable();
@@ -41,10 +46,10 @@ final class RedisCache extends AbstractCache
                 $ttl = $expires->getTimestamp() - $now->getTimestamp();
             }
 
-            return $this->redis->setEx($key, $ttl, serialize($value)) === true;
+            return $this->redis->setEx($key, $ttl, $serialized) === true;
         }
 
-        return $this->redis->set($key, serialize($value)) === true;
+        return $this->redis->set($key, $serialized) === true;
     }
 
     #[Override]
