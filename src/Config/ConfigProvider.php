@@ -9,7 +9,9 @@ use LesCache\RequestCache;
 use LesCache\NullableCache;
 use LesCache\Redis\RedisCache;
 use Psr\SimpleCache\CacheInterface;
+use LesCache\Serializer\Serializer;
 use LesCache\Redis\RedisCacheFactory;
+use LesCache\Serializer\NativeSerializer;
 
 /**
  * @psalm-immutable
@@ -29,12 +31,16 @@ final class ConfigProvider
             'dependencies' => [
                 'aliases' => [
                     CacheInterface::class => RedisCache::class,
+
+                    Serializer::class => NativeSerializer::class,
                 ],
                 'invokables' => [
                     NullableCache::class => NullableCache::class,
                     // @phpstan-ignore-next-line
                     RequestCache::class => RequestCache::class,
                     ArrayCache::class => ArrayCache::class,
+
+                    NativeSerializer::class => NativeSerializer::class,
                 ],
                 'factories' => [
                     RedisCache::class => RedisCacheFactory::class,
