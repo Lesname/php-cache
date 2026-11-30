@@ -5,10 +5,12 @@
     "php": "^8.6.0",
 
     "psr/simple-cache": "^3.0.0",
-    "psr/container": "^2.0.0"
+    "psr/container": "^2.0.0",
+    "psr/clock": "^1.0.0"
   },
   "require-dev": {
     "ext-redis": "*",
+    "predis/predis": "^3.8",
 
     "squizlabs/php_codesniffer": "^4.0.0",
     "phpunit/phpunit": "^13.0.0",

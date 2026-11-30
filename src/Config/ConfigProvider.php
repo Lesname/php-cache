@@ -4,14 +4,18 @@ declare(strict_types=1);
 
 namespace LesCache\Config;
 
+use Predis\Client;
 use LesCache\VoidCache;
 use LesCache\ArrayCache;
 use LesCache\RequestCache;
 use LesCache\NullableCache;
+use Predis\ClientInterface;
 use LesCache\Redis\RedisCache;
 use Psr\SimpleCache\CacheInterface;
 use LesCache\Serializer\Serializer;
 use LesCache\Redis\RedisCacheFactory;
+use LesCache\Redis\PredisCacheFactory;
+use LesCache\Redis\PredisClientFactory;
 use LesCache\Serializer\NativeSerializer;
 
 /**
@@ -34,6 +38,8 @@ final class ConfigProvider
                     CacheInterface::class => RedisCache::class,
 
                     Serializer::class => NativeSerializer::class,
+
+                    ClientInterface::class => Client::class,
                 ],
                 'invokables' => [
                     // @phpstan-ignore-next-line
@@ -46,6 +52,9 @@ final class ConfigProvider
                     NativeSerializer::class => NativeSerializer::class,
                 ],
                 'factories' => [
+                    Client::class => PredisClientFactory::class,
+                    PredisCacheFactory::class => PredisCacheFactory::class,
+
                     RedisCache::class => RedisCacheFactory::class,
                 ],
             ],
