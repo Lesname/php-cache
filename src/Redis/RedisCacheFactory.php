@@ -43,7 +43,7 @@ final class RedisCacheFactory
 
         $redis->setOption(Redis::OPT_PREFIX, $keyPrefix);
 
-        return new RedisCache($serializer, $redis);
+        return new RedisCache($redis);
     }
 
     /**
