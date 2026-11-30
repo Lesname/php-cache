@@ -15,7 +15,7 @@ final class NativeSerializer implements Serializer
     }
 
     #[Override]
-    public function unserialize(mixed $value): mixed
+    public function unserialize(string $value): mixed
     {
         return unserialize($value);
     }

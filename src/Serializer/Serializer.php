@@ -8,5 +8,5 @@ interface Serializer
 {
     public function serialize(mixed $value): string;
 
-    public function unserialize(mixed $value): mixed;
+    public function unserialize(string $value): mixed;
 }
