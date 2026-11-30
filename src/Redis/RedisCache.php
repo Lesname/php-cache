@@ -10,6 +10,9 @@ use DateTimeImmutable;
 use LesCache\AbstractCache;
 use Redis;
 
+/**
+ * @deprecated use ExtCache
+ */
 final class RedisCache extends AbstractCache
 {
     /**

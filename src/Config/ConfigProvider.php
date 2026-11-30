@@ -4,15 +4,20 @@ declare(strict_types=1);
 
 namespace LesCache\Config;
 
+use Redis;
 use Predis\Client;
 use LesCache\VoidCache;
 use LesCache\ArrayCache;
 use LesCache\RequestCache;
 use LesCache\NullableCache;
 use Predis\ClientInterface;
+use LesCache\Redis\ExtCache;
 use LesCache\Redis\RedisCache;
+use LesCache\Redis\PredisCache;
 use Psr\SimpleCache\CacheInterface;
 use LesCache\Serializer\Serializer;
+use LesCache\Redis\ExtRedisFactory;
+use LesCache\Redis\ExtCacheFactory;
 use LesCache\Redis\RedisCacheFactory;
 use LesCache\Redis\PredisCacheFactory;
 use LesCache\Redis\PredisClientFactory;
@@ -53,8 +58,10 @@ final class ConfigProvider
                 ],
                 'factories' => [
                     Client::class => PredisClientFactory::class,
-                    PredisCacheFactory::class => PredisCacheFactory::class,
+                    PredisCache::class => PredisCacheFactory::class,
 
+                    Redis::class => ExtRedisFactory::class,
+                    ExtCache::class => ExtCacheFactory::class,
                     RedisCache::class => RedisCacheFactory::class,
                 ],
             ],

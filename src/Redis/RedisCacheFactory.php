@@ -11,6 +11,9 @@ use Psr\Container\ContainerInterface;
 use Psr\Container\NotFoundExceptionInterface;
 use Redis;
 
+/**
+ * @deprecated use ExtCacheFactory
+ */
 final class RedisCacheFactory
 {
     /**
