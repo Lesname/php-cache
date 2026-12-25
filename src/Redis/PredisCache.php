@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesCache\Redis;
 
 use Override;
+use NoDiscard;
 use DateInterval;
 use LesCache\AbstractCache;
 use Predis\ClientInterface;
@@ -20,6 +21,7 @@ final class PredisCache extends AbstractCache
     ) {}
 
     #[Override]
+    #[NoDiscard]
     public function get(string $key, mixed $default = null): mixed
     {
         $value = $this->client->get($key);
@@ -32,6 +34,7 @@ final class PredisCache extends AbstractCache
     }
 
     #[Override]
+    #[NoDiscard]
     public function set(string $key, mixed $value, \DateInterval|int|null $ttl = null): bool
     {
         $serialized = $this->serializer->serialize($value);
@@ -57,6 +60,7 @@ final class PredisCache extends AbstractCache
     }
 
     #[Override]
+    #[NoDiscard]
     public function delete(string $key): bool
     {
         $this->client->del($key);
@@ -65,6 +69,7 @@ final class PredisCache extends AbstractCache
     }
 
     #[Override]
+    #[NoDiscard]
     public function clear(): bool
     {
         $this->client->flushdb();
@@ -73,6 +78,7 @@ final class PredisCache extends AbstractCache
     }
 
     #[Override]
+    #[NoDiscard]
     public function has(string $key): bool
     {
         return $this->client->exists($key) === 1;

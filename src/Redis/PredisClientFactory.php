@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LesCache\Redis;
 
+use NoDiscard;
 use Predis\Client;
 use Psr\Container\ContainerInterface;
 
@@ -26,6 +27,7 @@ final class PredisClientFactory
      *
      * @return array<mixed>
      */
+    #[NoDiscard]
     private function getParameters(array $settings): array
     {
         assert(is_array($settings['parameters']));
@@ -38,6 +40,7 @@ final class PredisClientFactory
      *
      * @return array<mixed>|null
      */
+    #[NoDiscard]
     private function getOptions(array $settings): ?array
     {
         if (isset($settings['options'])) {

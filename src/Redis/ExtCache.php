@@ -6,6 +6,7 @@ namespace LesCache\Redis;
 
 use Redis;
 use Override;
+use NoDiscard;
 use DateInterval;
 use LesCache\AbstractCache;
 use Psr\Clock\ClockInterface;
@@ -22,6 +23,7 @@ final class ExtCache extends AbstractCache
         private readonly Redis $redis,
     ) {}
 
+    #[NoDiscard]
     #[Override]
     public function get(string $key, mixed $default = null): mixed
     {
@@ -34,6 +36,7 @@ final class ExtCache extends AbstractCache
         return $this->serializer->unserialize($value);
     }
 
+    #[NoDiscard]
     #[Override]
     public function set(string $key, mixed $value, DateInterval|int|null $ttl = null): bool
     {
@@ -53,6 +56,7 @@ final class ExtCache extends AbstractCache
         return $this->redis->set($key, $serialized) === true;
     }
 
+    #[NoDiscard]
     #[Override]
     public function delete(string $key): bool
     {
@@ -61,6 +65,7 @@ final class ExtCache extends AbstractCache
         return true;
     }
 
+    #[NoDiscard]
     #[Override]
     public function clear(): bool
     {
@@ -69,6 +74,7 @@ final class ExtCache extends AbstractCache
         return $result === true;
     }
 
+    #[NoDiscard]
     #[Override]
     public function has(string $key): bool
     {

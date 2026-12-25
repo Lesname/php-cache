@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesCache;
 
 use Override;
+use NoDiscard;
 use DateInterval;
 
 /**
@@ -16,6 +17,7 @@ final class VoidCache extends AbstractCache
      * @psalm-pure
      */
     #[Override]
+    #[NoDiscard]
     public function get(string $key, mixed $default = null): mixed
     {
         return $default;
@@ -25,6 +27,7 @@ final class VoidCache extends AbstractCache
      * @psalm-pure
      */
     #[Override]
+    #[NoDiscard]
     public function set(string $key, mixed $value, null|int|DateInterval $ttl = null): bool
     {
         return true;
@@ -34,6 +37,7 @@ final class VoidCache extends AbstractCache
      * @psalm-pure
      */
     #[Override]
+    #[NoDiscard]
     public function delete(string $key): bool
     {
         return true;
@@ -43,6 +47,7 @@ final class VoidCache extends AbstractCache
      * @psalm-pure
      */
     #[Override]
+    #[NoDiscard]
     public function clear(): bool
     {
         return true;
@@ -52,6 +57,7 @@ final class VoidCache extends AbstractCache
      * @psalm-pure
      */
     #[Override]
+    #[NoDiscard]
     public function has(string $key): bool
     {
         return false;
