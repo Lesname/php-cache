@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesCache\Config;
 
 use Redis;
+use NoDiscard;
 use Predis\Client;
 use LesCache\VoidCache;
 use LesCache\ArrayCache;
@@ -41,6 +42,7 @@ final class ConfigProvider
      *
      * @psalm-capabilities read-props
      */
+    #[NoDiscard]
     public function __invoke(): array
     {
         return [

@@ -5,11 +5,13 @@ declare(strict_types=1);
 namespace LesCache\Redis;
 
 use Redis;
+use NoDiscard;
 use RuntimeException;
 use Psr\Container\ContainerInterface;
 
 final class ExtRedisFactory
 {
+    #[NoDiscard]
     public function __invoke(ContainerInterface $container): Redis
     {
         $config = $container->get('config');
@@ -39,6 +41,7 @@ final class ExtRedisFactory
      *
      * @psalm-pure
      */
+    #[NoDiscard]
     private function getHost(array $settings): string
     {
         if (!isset($settings['host'])) {
@@ -57,6 +60,7 @@ final class ExtRedisFactory
      *
      * @psalm-pure
      */
+    #[NoDiscard]
     private function getPort(array $settings): int
     {
         if (isset($settings['port'])) {
@@ -77,6 +81,7 @@ final class ExtRedisFactory
      *
      * @psalm-pure
      */
+    #[NoDiscard]
     private function getContext(array $settings): ?array
     {
         $context = [];

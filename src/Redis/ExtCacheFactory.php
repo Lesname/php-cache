@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesCache\Redis;
 
 use Redis;
+use NoDiscard;
 use Psr\Clock\ClockInterface;
 use LesCache\Serializer\Serializer;
 use Psr\Container\ContainerInterface;
@@ -17,6 +18,7 @@ final class ExtCacheFactory
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
      */
+    #[NoDiscard]
     public function __invoke(ContainerInterface $container): ExtCache
     {
         $serializer = $container->get(Serializer::class);

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesCache;
 
 use Override;
+use NoDiscard;
 use DateInterval;
 use DateTime;
 
@@ -17,14 +18,22 @@ final class ArrayCache extends AbstractCache
     private array $cache = [];
 
     #[Override]
+    #[NoDiscard]
     public function get(string $key, mixed $default = null): mixed
     {
-        return $this->has($key)
-            ? $this->cache[$key]['value']
-            : $default;
+        if (!array_key_exists($key, $this->cache)) {
+            return $default;
+        }
+
+        if (is_int($this->cache[$key]['expire']) && $this->cache[$key]['expire'] <= time()) {
+            return $default;
+        }
+
+        return $this->cache[$key]['value'];
     }
 
     #[Override]
+    #[NoDiscard]
     public function set(string $key, mixed $value, \DateInterval|int|null $ttl = null): bool
     {
         if ($ttl instanceof DateInterval) {
@@ -47,6 +56,7 @@ final class ArrayCache extends AbstractCache
      * @psalm-external-mutation-free
      */
     #[Override]
+    #[NoDiscard]
     public function delete(string $key): bool
     {
         unset($this->cache[$key]);
@@ -58,6 +68,7 @@ final class ArrayCache extends AbstractCache
      * @psalm-external-mutation-free
      */
     #[Override]
+    #[NoDiscard]
     public function clear(): bool
     {
         $this->cache = [];
@@ -66,6 +77,7 @@ final class ArrayCache extends AbstractCache
     }
 
     #[Override]
+    #[NoDiscard]
     public function has(string $key): bool
     {
         if (!array_key_exists($key, $this->cache)) {
@@ -73,8 +85,6 @@ final class ArrayCache extends AbstractCache
         }
 
         if (is_int($this->cache[$key]['expire']) && $this->cache[$key]['expire'] <= time()) {
-            $this->delete($key);
-
             return false;
         }
 
